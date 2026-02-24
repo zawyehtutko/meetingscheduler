@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "commonjs",
+    "lib": ["ES2017"],
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "node",
+    "outDir": "./dist",
+    "rootDir": ".",
+    "paths": {
+      "@/*": ["./*"]
+    },
+    "baseUrl": ".",
+    "skipLibCheck": true
+  },
+  "include": ["server.ts", "lib/logger.ts"],
+  "exclude": ["node_modules"]
+}

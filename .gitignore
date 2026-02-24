@@ -10,6 +10,8 @@
 !.yarn/releases
 !.yarn/versions
 
+
+
 # testing
 /coverage
 
@@ -39,3 +41,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma
+
+# Azure CLI / deployment local state
+.azurecli/
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db

@@ -1,0 +1,152 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model CalendarAccounts {
+  CalendarAccountId String       @id(map: "PK_CalendarAccounts") @default(dbgenerated("newid()"), map: "DF_CalendarAccounts_Id") @db.UniqueIdentifier
+  UserId            String       @db.UniqueIdentifier
+  Provider          String       @db.NVarChar(20)
+  AccountEmail      String       @db.NVarChar(320)
+  ProviderAccountId String?      @db.NVarChar(200)
+  IsActive          Boolean      @default(true, map: "DF_CalendarAccounts_IsActive")
+  CreatedAtUtc      DateTime     @default(dbgenerated("sysutcdatetime()"), map: "DF_CalendarAccounts_CreatedAtUtc")
+  UpdatedAtUtc      DateTime     @default(dbgenerated("sysutcdatetime()"), map: "DF_CalendarAccounts_UpdatedAtUtc")
+  Users             Users        @relation(fields: [UserId], references: [UserId], onUpdate: NoAction, map: "FK_CalendarAccounts_Users")
+  OAuthTokens       OAuthTokens?
+
+  @@unique([UserId, Provider, AccountEmail], map: "UQ_CalendarAccounts_User_Provider_Email")
+  @@index([UserId, Provider, IsActive], map: "IX_CalendarAccounts_User")
+}
+
+model ConversationMessages {
+  MessageId          String             @id(map: "PK_ConversationMessages") @default(dbgenerated("newid()"), map: "DF_ConversationMessages_Id") @db.UniqueIdentifier
+  RequestId          String             @db.UniqueIdentifier
+  SenderRole         String             @db.NVarChar(10)
+  MessageText        String             @db.NVarChar(Max)
+  CreatedAtUtc       DateTime           @default(dbgenerated("sysutcdatetime()"), map: "DF_ConversationMessages_CreatedAtUtc")
+  SchedulingRequests SchedulingRequests @relation(fields: [RequestId], references: [RequestId], onDelete: Cascade, onUpdate: NoAction, map: "FK_ConversationMessages_Requests")
+
+  @@index([RequestId, CreatedAtUtc], map: "IX_ConversationMessages_Request_Time")
+}
+
+model EmailThreads {
+  ThreadId           String             @id(map: "PK_EmailThreads") @default(dbgenerated("newid()"), map: "DF_EmailThreads_Id") @db.UniqueIdentifier
+  RequestId          String             @db.UniqueIdentifier
+  ExternalEmail      String             @db.NVarChar(320)
+  Provider           String             @default("N'smtp'", map: "DF_EmailThreads_Provider") @db.NVarChar(30)
+  LastMessageId      String?            @db.NVarChar(300)
+  Status             String             @default("N'Sent'", map: "DF_EmailThreads_Status") @db.NVarChar(40)
+  CreatedAtUtc       DateTime           @default(dbgenerated("sysutcdatetime()"), map: "DF_EmailThreads_CreatedAtUtc")
+  UpdatedAtUtc       DateTime           @default(dbgenerated("sysutcdatetime()"), map: "DF_EmailThreads_UpdatedAtUtc")
+  SchedulingRequests SchedulingRequests @relation(fields: [RequestId], references: [RequestId], onDelete: Cascade, onUpdate: NoAction, map: "FK_EmailThreads_Requests")
+}
+
+model Events {
+  EventId            String             @id(map: "PK_Events") @default(dbgenerated("newid()"), map: "DF_Events_Id") @db.UniqueIdentifier
+  RequestId          String             @db.UniqueIdentifier
+  Provider           String             @db.NVarChar(20)
+  ProviderEventId    String             @db.NVarChar(300)
+  ProviderCalendarId String?            @db.NVarChar(300)
+  StartTimeUtc       DateTime
+  EndTimeUtc         DateTime
+  Title              String?            @db.NVarChar(200)
+  Importance         String             @default("N'Protected'", map: "DF_Events_Importance") @db.NVarChar(20)
+  CreatedAtUtc       DateTime           @default(dbgenerated("sysutcdatetime()"), map: "DF_Events_CreatedAtUtc")
+  SchedulingRequests SchedulingRequests @relation(fields: [RequestId], references: [RequestId], onDelete: Cascade, onUpdate: NoAction, map: "FK_Events_Requests")
+}
+
+model OAuthTokens {
+  TokenId           String           @id(map: "PK_OAuthTokens") @default(dbgenerated("newid()"), map: "DF_OAuthTokens_Id") @db.UniqueIdentifier
+  CalendarAccountId String           @unique(map: "UQ_OAuthTokens_CalendarAccount") @db.UniqueIdentifier
+  AccessTokenEnc    String           @db.NVarChar(Max)
+  RefreshTokenEnc   String?          @db.NVarChar(Max)
+  ExpiresAtUtc      DateTime?
+  Scopes            String?
+  CreatedAtUtc      DateTime         @default(dbgenerated("sysutcdatetime()"), map: "DF_OAuthTokens_CreatedAtUtc")
+  UpdatedAtUtc      DateTime         @default(dbgenerated("sysutcdatetime()"), map: "DF_OAuthTokens_UpdatedAtUtc")
+  CalendarAccounts  CalendarAccounts @relation(fields: [CalendarAccountId], references: [CalendarAccountId], onUpdate: NoAction, map: "FK_OAuthTokens_CalendarAccounts")
+}
+
+model Participants {
+  ParticipantId      String             @id(map: "PK_Participants") @default(dbgenerated("newid()"), map: "DF_Participants_Id") @db.UniqueIdentifier
+  RequestId          String             @db.UniqueIdentifier
+  Name               String?            @db.NVarChar(200)
+  Email              String?            @db.NVarChar(320)
+  Role               String             @db.NVarChar(20)
+  AttendanceStatus   String             @default("N'Unknown'", map: "DF_Participants_Attendance") @db.NVarChar(20)
+  CreatedAtUtc       DateTime           @default(dbgenerated("sysutcdatetime()"), map: "DF_Participants_CreatedAtUtc")
+  SchedulingRequests SchedulingRequests @relation(fields: [RequestId], references: [RequestId], onDelete: Cascade, onUpdate: NoAction, map: "FK_Participants_Requests")
+
+  @@index([RequestId], map: "IX_Participants_Request")
+}
+
+model ProposedSlots {
+  SlotId             String             @id(map: "PK_ProposedSlots") @default(dbgenerated("newid()"), map: "DF_ProposedSlots_Id") @db.UniqueIdentifier
+  RequestId          String             @db.UniqueIdentifier
+  StartTimeUtc       DateTime
+  EndTimeUtc         DateTime
+  RankScore          Int                @default(0, map: "DF_ProposedSlots_Rank")
+  IsSelected         Boolean            @default(false, map: "DF_ProposedSlots_IsSelected")
+  Important          Boolean            @default(false, map: "DF_ProposedSlots_Important")
+  CreatedAtUtc       DateTime           @default(dbgenerated("sysutcdatetime()"), map: "DF_ProposedSlots_CreatedAtUtc")
+  SchedulingRequests SchedulingRequests @relation(fields: [RequestId], references: [RequestId], onDelete: Cascade, onUpdate: NoAction, map: "FK_ProposedSlots_Requests")
+
+  @@index([RequestId, RankScore(sort: Desc)], map: "IX_ProposedSlots_Request_Rank")
+}
+
+model SchedulingRequests {
+  RequestId            String                 @id(map: "PK_SchedulingRequests") @default(dbgenerated("newid()"), map: "DF_SchedulingRequests_Id") @db.UniqueIdentifier
+  UserId               String                 @db.UniqueIdentifier
+  OriginalText         String?                @db.NVarChar(Max)
+  RequestType          String                 @db.NVarChar(20)
+  Status               String                 @db.NVarChar(40)
+  Title                String?                @db.NVarChar(200)
+  DurationMinutes      Int                    @default(30, map: "DF_SchedulingRequests_Duration")
+  TimeWindowStartUtc   DateTime?
+  TimeWindowEndUtc     DateTime?
+  LastError            String?                @db.NVarChar(2000)
+  CreatedAtUtc         DateTime               @default(dbgenerated("sysutcdatetime()"), map: "DF_SchedulingRequests_CreatedAtUtc")
+  UpdatedAtUtc         DateTime               @default(dbgenerated("sysutcdatetime()"), map: "DF_SchedulingRequests_UpdatedAtUtc")
+  ConversationMessages ConversationMessages[]
+  EmailThreads         EmailThreads[]
+  Events               Events[]
+  Participants         Participants[]
+  ProposedSlots        ProposedSlots[]
+  Users                Users                  @relation(fields: [UserId], references: [UserId], onUpdate: NoAction, map: "FK_SchedulingRequests_Users")
+
+  @@index([UserId, Status, CreatedAtUtc(sort: Desc)], map: "IX_SchedulingRequests_User_Status")
+}
+
+model Users {
+  UserId             String               @id(map: "PK_Users") @default(dbgenerated("newid()"), map: "DF_Users_UserId") @db.UniqueIdentifier
+  Email              String               @unique(map: "UQ_Users_Email") @db.NVarChar(320)
+  DisplayName        String?              @db.NVarChar(200)
+  TimeZone           String               @default("N'UTC'", map: "DF_Users_TimeZone") @db.NVarChar(64)
+  SlackTeamId        String?              @db.NVarChar(50)
+  SlackTeamName      String?              @db.NVarChar(200)
+  SlackUserId        String?              @db.NVarChar(50)
+  SlackAccessToken          String?              @db.NVarChar(Max)
+  DefaultCalendarProvider    String?              @db.NVarChar(20)
+  CreatedAtUtc               DateTime             @default(dbgenerated("sysutcdatetime()"), map: "DF_Users_CreatedAtUtc")
+  UpdatedAtUtc               DateTime             @default(dbgenerated("sysutcdatetime()"), map: "DF_Users_UpdatedAtUtc")
+  CalendarAccounts   CalendarAccounts[]
+  ChatMessages       ChatMessages[]
+  SchedulingRequests SchedulingRequests[]
+}
+
+model ChatMessages {
+  ChatMessageId String   @id @default(dbgenerated("newid()")) @db.UniqueIdentifier
+  UserId        String   @db.UniqueIdentifier
+  Role          String   @db.NVarChar(10)
+  Content       String   @db.NVarChar(Max)
+  CreatedAtUtc  DateTime @default(dbgenerated("sysutcdatetime()"))
+  Users         Users    @relation(fields: [UserId], references: [UserId], onUpdate: NoAction)
+
+  @@index([UserId, CreatedAtUtc])
+}

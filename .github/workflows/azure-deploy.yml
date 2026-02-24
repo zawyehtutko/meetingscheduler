@@ -1,0 +1,92 @@
+name: Deploy to Azure App Service
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '18.x'
+  AZURE_WEBAPP_NAME: meeting-scheduler-app
+  
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+    
+    - name: 🔧 Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+    
+    - name: 📦 Install dependencies
+      run: npm ci
+    
+    - name: 🔨 Generate Prisma Client
+      run: npx prisma generate
+    
+    - name: 🏗️ Build Next.js application
+      run: npm run build
+      env:
+        # Build-time environment variables
+        NEXT_PUBLIC_APP_URL: https://${{ env.AZURE_WEBAPP_NAME }}.azurewebsites.net
+        NODE_ENV: production
+    
+    - name: 📦 Prepare deployment package
+      run: |
+        # Create deployment directory
+        mkdir -p deployment
+        
+        # Copy necessary files
+        cp -r .next deployment/
+        cp -r public deployment/
+        cp -r node_modules deployment/
+        cp -r prisma deployment/
+        cp package.json deployment/
+        cp package-lock.json deployment/
+        cp next.config.ts deployment/
+        
+        # Create archive
+        cd deployment
+        zip -r ../deployment.zip .
+        cd ..
+    
+    - name: 🚀 Deploy to Azure Web App
+      uses: azure/webapps-deploy@v3
+      with:
+        app-name: ${{ env.AZURE_WEBAPP_NAME }}
+        publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        package: deployment.zip
+    
+    - name: 🗄️ Run Database Migrations
+      uses: azure/cli@v2
+      with:
+        azcliversion: latest
+        inlineScript: |
+          az webapp ssh --name ${{ env.AZURE_WEBAPP_NAME }} --resource-group meeting-scheduler-rg --command "cd /home/site/wwwroot && npx prisma migrate deploy"
+      env:
+        AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+    
+    - name: ♻️ Restart Application
+      uses: azure/cli@v2
+      with:
+        azcliversion: latest
+        inlineScript: |
+          az webapp restart --name ${{ env.AZURE_WEBAPP_NAME }} --resource-group meeting-scheduler-rg
+      env:
+        AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+    
+    - name: ✅ Deployment Summary
+      run: |
+        echo "### 🎉 Deployment Successful! 🎉" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**Application URL:** https://${{ env.AZURE_WEBAPP_NAME }}.azurewebsites.net" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**Deployed by:** ${{ github.actor }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Commit:** ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Branch:** ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY

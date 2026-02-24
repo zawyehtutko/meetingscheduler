@@ -1,0 +1,280 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+
+}
+
+// ============ USERS & ACCOUNTS ============
+
+model User {
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  name                String?
+  timezone            String    @default("UTC")
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  // Relations
+  calendarAccounts    CalendarAccount[]
+  schedulingRequests  SchedulingRequest[]
+  conversationMessages ConversationMessage[]
+  events              Event[]
+
+  @@map("users")
+}
+
+// OAuth integration for Google/Microsoft
+model CalendarAccount {
+  id                    String    @id @default(cuid())
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  provider              String    // "google" | "microsoft"
+  providerAccountId     String    // unique ID from provider
+  email                 String    // user's email in that provider
+  displayName           String?
+  
+  // Encrypted tokens
+  accessToken           String    @db.Text // AES-256-GCM encrypted
+  refreshToken          String?   @db.Text // AES-256-GCM encrypted
+  accessTokenExpiresAt  DateTime?
+
+  // Scopes granted
+  scopes                String    @default("[]") // JSON array
+
+  isActive              Boolean   @default(true)
+  
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([userId, provider, providerAccountId])
+  @@index([userId, isActive])
+  @@map("calendar_accounts")
+}
+
+// ============ SCHEDULING ENGINE ============
+
+// Main scheduling request object
+model SchedulingRequest {
+  id                    String    @id @default(cuid())
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Request metadata
+  requestType           String    // "internal" | "external"
+  status                String    @default("Draft") // Draft, NeedInfo, Proposed, AwaitingUserConfirm, AwaitingExternalReply, Booked, Failed, Cancelled
+  title                 String?
+  description           String?   @db.Text
+
+  // Scheduling details
+  duration              Int       @default(30) // minutes
+  preferredDate         DateTime? // UTC - when user wants to meet
+  
+  // Raw parsed input
+  rawInput              String    @db.Text // Original user message
+
+  // Availability computation window
+  searchWindowStart     DateTime? // UTC
+  searchWindowEnd       DateTime? // UTC
+
+  // Selected proposal
+  selectedSlotId        String?
+  selectedSlot          ProposedSlot? @relation("SelectedSlot", fields: [selectedSlotId], references: [id])
+
+  // External coordination
+  emailThreadId         String?
+  emailThread           EmailThread? @relation(fields: [emailThreadId], references: [id])
+
+  // Created event (after booking)
+  eventId               String?
+  event                 Event? @relation(fields: [eventId], references: [id])
+
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  bookedAt              DateTime?
+
+  // Relations
+  participants          Participant[]
+  proposedSlots         ProposedSlot[] @relation("RequestSlots")
+
+  @@index([userId, status])
+  @@index([userId, createdAt])
+  @@map("scheduling_requests")
+}
+
+// Participants in a scheduling request (internal/external)
+model Participant {
+  id                    String    @id @default(cuid())
+  requestId             String
+  request               SchedulingRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  email                 String
+  name                  String?
+  type                  String    // "internal" | "external"
+
+  createdAt             DateTime  @default(now())
+
+  @@unique([requestId, email])
+  @@map("participants")
+}
+
+// Proposed time slots for a request (top 3)
+model ProposedSlot {
+  id                    String    @id @default(cuid())
+  requestId             String
+  request               SchedulingRequest @relation("RequestSlots", fields: [requestId], references: [id], onDelete: Cascade)
+
+  startTime             DateTime  // UTC
+  endTime               DateTime  // UTC
+  reason                String    // Why this slot is good
+  score                 Int       // 0-100 ranking
+
+  isSelected            Boolean   @default(false)
+
+  createdAt             DateTime  @default(now())
+
+  // Inverse relation
+  selectedByRequests    SchedulingRequest[] @relation("SelectedSlot")
+
+  @@index([requestId])
+  @@map("proposed_slots")
+}
+
+// Final booked events
+model Event {
+  id                    String    @id @default(cuid())
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title                 String
+  description           String?   @db.Text
+  
+  startTime             DateTime  // UTC
+  endTime               DateTime  // UTC
+  duration              Int       // minutes
+
+  // Participant emails
+  attendees             String    @default("[]") // JSON array
+
+  // External meeting link
+  externalMeetLink      String?
+
+  // Importance tagging
+  importance            String    @default("Unknown") // Protected | Movable | Unknown
+  
+  // Calendar event IDs for syncing back
+  externalEventIds      String    @default("[]") // JSON { provider: eventId }
+
+  // Source
+  createdViaRequest     String?   // SchedulingRequest ID
+  
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  // Inverse relation
+  requests              SchedulingRequest[]
+
+  @@index([userId, startTime])
+  @@map("events")
+}
+
+// ============ EMAIL COORDINATION ============
+
+// Track email threads for external scheduling
+model EmailThread {
+  id                    String    @id @default(cuid())
+  requestId             String    @unique
+  request               SchedulingRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  // External recipient
+  recipientEmail        String
+  recipientName         String?
+
+  // Email tracking
+  lastEmailSentAt       DateTime?
+  lastEmailMessageId    String? // Provider's message ID
+  
+  // Reply status
+  hasReply              Boolean   @default(false)
+  lastReplyAt           DateTime?
+  lastReplyContent      String?   @db.Text
+  
+  // Selected from reply
+  selectedSlotFromReply String? // Which slot did they choose?
+
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  // Relations
+  emails                EmailLog[]
+
+  @@map("email_threads")
+}
+
+// Log of all emails sent/received
+model EmailLog {
+  id                    String    @id @default(cuid())
+  threadId              String
+  thread                EmailThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  direction             String    // "sent" | "received"
+  recipientEmail        String
+  subject               String
+  body                  String    @db.Text
+  messageId             String?   // Provider message ID
+
+  // Parse status
+  parsedStatus          String? // "accepted" | "declined" | "unclear"
+  parsedSlotIndex       Int? // which of the 3 slots did they pick?
+
+  createdAt             DateTime  @default(now())
+
+  @@index([threadId, direction])
+  @@map("email_logs")
+}
+
+// ============ CHAT & CONVERSATION ============
+
+model ConversationMessage {
+  id                    String    @id @default(cuid())
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  role                  String    // "user" | "assistant"
+  content               String    @db.Text
+  
+  // Context
+  requestId             String?   // Associated SchedulingRequest
+  
+  createdAt             DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@map("conversation_messages")
+}
+
+// ============ WEBHOOK & EVENTS ============
+
+model WebhookEvent {
+  id                    String    @id @default(cuid())
+  provider              String    // "sendgrid" | "microsoft"
+  eventType             String    // "delivery" | "bounce" | "reply" | etc
+  
+  payload               String    @db.Text // Raw JSON
+  messageId             String?   // Linked to EmailLog
+  
+  processed             Boolean   @default(false)
+  processedAt           DateTime?
+  processingError       String?
+
+  createdAt             DateTime  @default(now())
+
+  @@index([provider, processed])
+  @@map("webhook_events")
+}
+
