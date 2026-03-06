@@ -1,0 +1,301 @@
+{
+  "last_updated": "2026-02-25",
+  "projects": {
+    "s42-login": {
+      "location": "build projects/s42-login",
+      "github": "ObjectiveFunction/s42-login",
+      "description": "S42 Portal - Central authentication service for all Signal42 tools",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8001",
+          "port": 8001,
+          "description": "FastAPI auth backend (JWT, OAuth, user management)"
+        },
+        "frontend": {
+          "url": "http://localhost:5173",
+          "port": 5173,
+          "description": "React portal frontend (login, register, profile)"
+        },
+        "postgres": {
+          "url": "localhost:5432",
+          "port": 5432,
+          "description": "PostgreSQL database (users)"
+        },
+        "redis": {
+          "url": "localhost:6379",
+          "port": 6379,
+          "description": "Redis (refresh tokens, sessions)"
+        }
+      },
+      "start_command": "cd 'build projects/s42-login' && docker-compose up -d"
+    },
+    "persona-panel": {
+      "location": "build projects/persona-panel",
+      "github": "ObjectiveFunction/persona-panel (pending)",
+      "description": "Panel Advisory - Multi-persona evaluation system with LangGraph",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8007",
+          "port": 8007,
+          "description": "FastAPI + LangGraph backend"
+        },
+        "frontend": {
+          "url": "http://localhost:3005",
+          "port": 3005,
+          "description": "React frontend with persona selector"
+        }
+      },
+      "integrates_with": "s42-login (JWT auth)",
+      "start_command": "cd 'build projects/persona-panel' && docker-compose up --build"
+    },
+    "doc-ingestion": {
+      "location": "build projects/doc-ingestion",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8001",
+          "port": 8001,
+          "description": "FastAPI backend API"
+        },
+        "frontend": {
+          "url": "http://localhost:3000",
+          "port": 3000,
+          "description": "React frontend"
+        },
+        "postgres": {
+          "url": "localhost:5432",
+          "port": 5432,
+          "description": "PostgreSQL database"
+        },
+        "redis": {
+          "url": "localhost:6379",
+          "port": 6379,
+          "description": "Redis cache/queue"
+        },
+        "minio_api": {
+          "url": "http://localhost:9000",
+          "port": 9000,
+          "description": "MinIO S3-compatible storage API"
+        },
+        "minio_console": {
+          "url": "http://localhost:9001",
+          "port": 9001,
+          "description": "MinIO web console"
+        }
+      },
+      "start_command": "cd 'build projects/doc-ingestion' && docker-compose up -d"
+    },
+    "test-repo": {
+      "location": "build projects/test-repo",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8002",
+          "port": 8002,
+          "description": "FastAPI backend API"
+        },
+        "frontend": {
+          "url": "http://localhost:3002",
+          "port": 3002,
+          "description": "React frontend"
+        },
+        "postgres": {
+          "url": "localhost:5434",
+          "port": 5434,
+          "description": "PostgreSQL database"
+        }
+      },
+      "start_command": "cd 'build projects/test-repo' && docker-compose up -d"
+    },
+    "ai-router": {
+      "location": "build projects/ai-router",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8003",
+          "port": 8003,
+          "description": "AI Router API"
+        },
+        "frontend": {
+          "url": "http://localhost:3003",
+          "port": 3003,
+          "description": "AI Router frontend"
+        }
+      },
+      "start_command": "cd 'build projects/ai-router' && docker-compose up -d"
+    },
+    "klem-interview-bot": {
+      "location": "build projects/klem-interview-bot",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8004",
+          "port": 8004,
+          "description": "Interview bot API"
+        },
+        "postgres": {
+          "url": "localhost:5435",
+          "port": 5435,
+          "description": "PostgreSQL database"
+        }
+      },
+      "start_command": "cd 'build projects/klem-interview-bot' && docker-compose up -d"
+    },
+    "langgraph-external-system-nodes": {
+      "location": "build projects/langgraph-external-system-nodes/frontend_test",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8005",
+          "port": 8005,
+          "description": "LangGraph API"
+        },
+        "frontend": {
+          "url": "http://localhost:3004",
+          "port": 3004,
+          "description": "LangGraph frontend"
+        }
+      },
+      "start_command": "cd 'build projects/langgraph-external-system-nodes/frontend_test' && docker-compose up -d"
+    },
+    "rag-engine": {
+      "location": "build projects/rag-engine",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8006",
+          "port": 8006,
+          "description": "RAG Engine API"
+        }
+      },
+      "start_command": "cd 'build projects/rag-engine' && docker-compose up -d"
+    },
+    "signal-openclaw": {
+      "location": "build projects/signal-openclaw",
+      "github": "ObjectiveFunction/signal-openclaw",
+      "description": "Signal-OpenClaw - Enterprise-hardened fork of OpenClaw AI agent framework",
+      "services": {
+        "gateway": {
+          "url": "http://localhost:18789",
+          "port": 18789,
+          "description": "OpenClaw Gateway (WebSocket + HTTP)"
+        },
+        "bridge": {
+          "url": "http://localhost:18790",
+          "port": 18790,
+          "description": "OpenClaw Bridge port"
+        }
+      },
+      "start_command": "cd 'build projects/signal-openclaw' && docker-compose up -d openclaw-gateway"
+    },
+    "s42-ops-agent": {
+      "location": "build projects/Signal42 Internal Products/S42 Ops Project Management Agent/s42-ops-agent",
+      "github": "ObjectiveFunction/s42-ops-agent (pending)",
+      "description": "S42 Ops Agent - AI-powered operational interface over ClickUp data via LangGraph + MongoDB Atlas",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8011",
+          "port": 8011,
+          "description": "FastAPI + LangGraph agent backend"
+        },
+        "frontend": {
+          "url": "http://localhost:3006",
+          "port": 3006,
+          "description": "React chat UI + admin panel"
+        }
+      },
+      "integrates_with": "s42-login (JWT auth), ClickUp API v2, MongoDB Atlas, Slack API",
+      "start_command": "cd 'build projects/Signal42 Internal Products/S42 Ops Project Management Agent/s42-ops-agent' && docker-compose up -d"
+    },
+    "signal-briefing-agent": {
+      "location": "build projects/Signal42 Internal Products/signal-briefing-agent",
+      "github": "ObjectiveFunction/signal-briefing-agent",
+      "description": "Signal Briefing Agent - Personalised audio briefings from documents, tailored per team member role",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8012",
+          "port": 8012,
+          "description": "FastAPI + LangGraph agent backend"
+        },
+        "frontend": {
+          "url": "http://localhost:3007",
+          "port": 3007,
+          "description": "React briefing UI"
+        },
+        "postgres": {
+          "url": "localhost:5438",
+          "port": 5438,
+          "description": "PostgreSQL database (briefings, recipients)"
+        },
+        "redis": {
+          "url": "localhost:6382",
+          "port": 6382,
+          "description": "Redis (Celery broker, caching)"
+        },
+        "minio_api": {
+          "url": "http://localhost:9002",
+          "port": 9002,
+          "description": "MinIO S3-compatible storage API (audio files)"
+        },
+        "minio_console": {
+          "url": "http://localhost:9003",
+          "port": 9003,
+          "description": "MinIO web console"
+        }
+      },
+      "integrates_with": "signal-core-memory-knowledge (RAG), Anthropic API, MiniMax TTS API, OpenAI STT API, Mem0",
+      "start_command": "cd 'build projects/Signal42 Internal Products/signal-briefing-agent' && docker-compose up -d"
+    },
+    "campaign-lifecycle-intelligence": {
+      "location": "build projects/campaign-lifecycle-intelligence",
+      "github": "ObjectiveFunction/campaign-lifecycle-intelligence",
+      "description": "Campaign Lifecycle Intelligence - Premium B2B marketing website with interactive efficiency calculator for Tuffon Hall Advisory Group",
+      "services": {
+        "backend": {
+          "url": "http://localhost:8013",
+          "port": 8013,
+          "description": "FastAPI backend (calculator scoring + Claude LLM + contact + leads)"
+        },
+        "frontend": {
+          "url": "http://localhost:3008",
+          "port": 3008,
+          "description": "Next.js 15 marketing website + calculator wizard"
+        }
+      },
+      "fly_apps": {
+        "backend": "campaign-lifecycle-intelligence-backend-prod",
+        "frontend": "campaign-lifecycle-intelligence-frontend-prod"
+      },
+      "start_command": "cd 'build projects/campaign-lifecycle-intelligence' && docker-compose up --build"
+    }
+  },
+  "quick_reference": {
+    "portal": {
+      "s42-login (Portal)": "Backend :8001 | Frontend :5173"
+    },
+    "tools_with_portal_auth": {
+      "persona-panel": "Backend :8007 | Frontend :3005",
+      "s42-ops-agent": "Backend :8011 | Frontend :3006",
+      "signal-briefing-agent": "Backend :8012 | Frontend :3007"
+    },
+    "frontend_urls": [
+      "s42-login (Portal): http://localhost:5173",
+      "persona-panel: http://localhost:3005",
+      "doc-ingestion: http://localhost:3000",
+      "test-repo: http://localhost:3002",
+      "ai-router: http://localhost:3003",
+      "langgraph-external-system-nodes: http://localhost:3004",
+      "s42-ops-agent: http://localhost:3006",
+      "signal-briefing-agent: http://localhost:3007",
+      "campaign-lifecycle-intelligence: http://localhost:3008"
+    ],
+    "backend_urls": [
+      "s42-login (Portal): http://localhost:8001",
+      "persona-panel: http://localhost:8007",
+      "doc-ingestion: http://localhost:8010",
+      "test-repo: http://localhost:8002",
+      "ai-router: http://localhost:8003",
+      "klem-interview-bot: http://localhost:8004",
+      "langgraph-external-system-nodes: http://localhost:8005",
+      "rag-engine: http://localhost:8006",
+      "signal-openclaw (Gateway): http://localhost:18789",
+      "s42-ops-agent: http://localhost:8011",
+      "signal-briefing-agent: http://localhost:8012",
+      "campaign-lifecycle-intelligence: http://localhost:8013"
+    ]
+  }
+}

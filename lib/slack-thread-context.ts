@@ -60,7 +60,9 @@ async function listContextRows(requestId: string): Promise<Array<{ MessageId: st
     take: 100,
   });
 
-  return rows.filter((row) => isSlackThreadContextMessage(row.MessageText || ''));
+  return rows.filter((row: { MessageId: string; MessageText: string }) =>
+    isSlackThreadContextMessage(row.MessageText || '')
+  );
 }
 
 export async function setRequestSlackThreadContext(

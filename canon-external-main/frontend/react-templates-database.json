@@ -1,0 +1,683 @@
+{
+  "database_metadata": {
+    "name": "Signal42 React Templates & Component Library Database",
+    "version": "1.0.0",
+    "created": "2026-02-01",
+    "purpose": "Searchable catalog of open source React templates matched to Signal42 projects",
+    "total_templates": 35,
+    "total_projects": 16
+  },
+
+  "component_libraries": [
+    {
+      "id": "shadcn-ui",
+      "name": "shadcn/ui",
+      "type": "component_library",
+      "description": "The foundational component library. Copy-paste React components built on Radix UI primitives with Tailwind CSS styling. Not installed as a dependency - you own the code.",
+      "url": "https://ui.shadcn.com/",
+      "github": "https://github.com/shadcn-ui/ui",
+      "components_count": 57,
+      "tech_stack": ["React", "Next.js", "Tailwind CSS", "Radix UI", "TypeScript"],
+      "key_features": [
+        "Copy-paste workflow (you own the code)",
+        "CLI installation for components",
+        "Dark mode support built-in",
+        "Fully accessible (WAI-ARIA)",
+        "Customizable via CSS variables"
+      ],
+      "relevant_for_projects": ["ALL"],
+      "why_relevant": "Foundation for all React projects. Already used in Signal42 Website, design-center, and should be standard for all new frontends.",
+      "priority": "MUST_USE",
+      "license": "MIT"
+    },
+    {
+      "id": "magic-ui",
+      "name": "Magic UI",
+      "type": "component_library",
+      "description": "150+ animated components and effects. Perfect companion for shadcn/ui. Adds animations, effects, and landing page components that shadcn doesn't have.",
+      "url": "https://magicui.design/",
+      "github": "https://github.com/magicuidesign/magicui",
+      "components_count": 150,
+      "tech_stack": ["React", "Next.js", "Tailwind CSS", "Framer Motion", "TypeScript"],
+      "key_features": [
+        "Animated components (text, borders, backgrounds)",
+        "Landing page specific components",
+        "Marquee, particle effects, globe animations",
+        "shadcn/ui compatible",
+        "Used by YC companies (Langfuse, Million, Infisical)"
+      ],
+      "relevant_for_projects": ["signal42-website", "sales-hunter-tool", "design-center", "insightpulse"],
+      "why_relevant": "Adds visual polish and animations to marketing sites and SaaS landing pages. Great for making demos impressive for clients.",
+      "priority": "RECOMMENDED",
+      "license": "MIT"
+    },
+    {
+      "id": "motion-primitives",
+      "name": "Motion Primitives",
+      "type": "animation_library",
+      "description": "Pre-built animation patterns using Framer Motion. Page transitions, scroll animations, micro-interactions.",
+      "url": "https://motion-primitives.com/",
+      "github": "https://github.com/ibelick/motion-primitives",
+      "tech_stack": ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+      "key_features": [
+        "Page transitions",
+        "Scroll-triggered animations",
+        "Micro-interactions",
+        "Copy-paste workflow"
+      ],
+      "relevant_for_projects": ["signal42-website", "sales-hunter-tool", "design-center"],
+      "why_relevant": "Professional animations for marketing sites and client demos.",
+      "priority": "NICE_TO_HAVE",
+      "license": "MIT"
+    },
+    {
+      "id": "tremor",
+      "name": "Tremor",
+      "type": "dashboard_components",
+      "description": "35+ dashboard-specific components. Charts, KPI cards, data tables designed for analytics and business intelligence UIs.",
+      "url": "https://www.tremor.so/",
+      "github": "https://github.com/tremorlabs/tremor",
+      "components_count": 35,
+      "tech_stack": ["React", "Vite", "Tailwind CSS", "Radix UI", "TypeScript"],
+      "key_features": [
+        "Charts (line, bar, area, donut, spark)",
+        "KPI cards and metrics",
+        "Data tables with sorting/filtering",
+        "Copy-paste workflow",
+        "shadcn-compatible styling"
+      ],
+      "relevant_for_projects": ["rag-engine-v2", "doc-ingestion-v2", "signal-core-memory-knowledge", "insightpulse", "ai-router"],
+      "why_relevant": "Perfect for dashboards showing RAG metrics, document processing stats, AI usage analytics.",
+      "priority": "HIGHLY_RECOMMENDED",
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "assistant-ui",
+      "name": "Assistant UI",
+      "type": "ai_chat_components",
+      "description": "ChatGPT-like chat interface components. Message streaming, auto-scrolling, multi-provider support.",
+      "url": "https://www.assistant-ui.com/",
+      "github": "https://github.com/assistant-ui/assistant-ui",
+      "tech_stack": ["React", "TypeScript", "Radix UI"],
+      "key_features": [
+        "Message streaming with typing indicators",
+        "Auto-scrolling conversations",
+        "Multi-provider support (OpenAI, Anthropic, Gemini)",
+        "Markdown rendering in messages",
+        "Code syntax highlighting",
+        "Voice input support"
+      ],
+      "relevant_for_projects": ["sales-hunter-tool", "klem-interview-bot", "design-center", "rag-engine-v2", "openclaw"],
+      "why_relevant": "CRITICAL for Sales Coach chat interface, interview bot, Design Coach, and any AI assistant frontend.",
+      "priority": "MUST_USE_FOR_AI_CHAT",
+      "license": "MIT"
+    },
+    {
+      "id": "cult-ui",
+      "name": "Cult UI",
+      "type": "component_library",
+      "description": "Animated marketing components. Navbar animations, testimonial carousels, hero sections with effects.",
+      "url": "https://cult-ui.com/",
+      "github": "https://github.com/nolly-studio/cult-ui",
+      "tech_stack": ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+      "key_features": [
+        "Animated navbar effects",
+        "Testimonial carousels",
+        "Hero section animations",
+        "Landing page blocks",
+        "shadcn/ui compatible"
+      ],
+      "relevant_for_projects": ["signal42-website", "sales-hunter-tool"],
+      "why_relevant": "Enhanced marketing components for client-facing sites.",
+      "priority": "NICE_TO_HAVE",
+      "license": "MIT"
+    },
+    {
+      "id": "origin-ui",
+      "name": "Origin UI",
+      "type": "component_library",
+      "description": "Hundreds of components with Tailwind CSS v4 support. Forms, navigation, data display components.",
+      "url": "https://originui.com/",
+      "github": "https://github.com/origin-space/originui",
+      "tech_stack": ["React", "Next.js", "Tailwind CSS v4", "Radix UI", "React Aria"],
+      "key_features": [
+        "Latest Tailwind v4 support",
+        "Form components",
+        "Navigation elements",
+        "Data display components",
+        "Copy-paste workflow"
+      ],
+      "relevant_for_projects": ["ALL"],
+      "why_relevant": "Alternative to shadcn with more components and latest Tailwind support.",
+      "priority": "ALTERNATIVE",
+      "license": "MIT"
+    }
+  ],
+
+  "saas_templates": [
+    {
+      "id": "nextjs-saas-starter",
+      "name": "Next.js SaaS Starter (Official)",
+      "type": "saas_boilerplate",
+      "description": "Official Vercel/Next.js SaaS template with Stripe payments, auth, and subscription management. Production-ready foundation.",
+      "url": "https://next-saas-start.vercel.app/",
+      "github": "https://github.com/nextjs/saas-starter",
+      "tech_stack": ["Next.js 14+", "React", "PostgreSQL", "Drizzle ORM", "Tailwind CSS", "shadcn/ui", "Stripe"],
+      "key_features": [
+        "Stripe payment integration",
+        "User authentication (email/password)",
+        "Subscription management",
+        "RBAC (Owner/Member roles)",
+        "Marketing landing page included",
+        "Dashboard with CRUD operations"
+      ],
+      "relevant_for_projects": ["sales-hunter-tool", "design-center", "persona-panel"],
+      "why_relevant": "Perfect starting point for any paid SaaS product. Official template means well-maintained.",
+      "priority": "HIGHLY_RECOMMENDED",
+      "license": "MIT"
+    },
+    {
+      "id": "saas-boilerplate",
+      "name": "SaaS Boilerplate (ixartz)",
+      "type": "saas_boilerplate",
+      "description": "Full-featured SaaS template with multi-tenancy, Clerk auth, i18n, and comprehensive testing setup.",
+      "url": "https://react-saas.com/",
+      "github": "https://github.com/ixartz/SaaS-Boilerplate",
+      "tech_stack": ["Next.js", "React", "Tailwind CSS", "Drizzle ORM", "Clerk", "Sentry", "TypeScript"],
+      "key_features": [
+        "Clerk authentication (OAuth, email)",
+        "Multi-tenancy support",
+        "RBAC permissions",
+        "Internationalization (i18n)",
+        "Sentry error tracking",
+        "Vitest & Playwright testing"
+      ],
+      "relevant_for_projects": ["sales-hunter-tool", "signal-core-memory-knowledge"],
+      "why_relevant": "Multi-tenancy support is ideal for enterprise AI tools where different clients need separate data.",
+      "priority": "RECOMMENDED",
+      "license": "MIT"
+    },
+    {
+      "id": "next-saas-stripe-starter",
+      "name": "Next SaaS Stripe Starter",
+      "type": "saas_boilerplate",
+      "description": "SaaS template focused on Stripe subscriptions with Auth.js v5 and Prisma.",
+      "url": "https://next-saas-stripe-starter.vercel.app/",
+      "github": "https://github.com/mickasmt/next-saas-stripe-starter",
+      "tech_stack": ["Next.js 14", "React", "Tailwind CSS", "Prisma", "Auth.js v5", "Stripe", "Resend"],
+      "key_features": [
+        "Stripe subscription integration",
+        "Auth.js v5 authentication",
+        "Role-based access control",
+        "Admin dashboard",
+        "Webhook handling",
+        "Transactional emails via Resend"
+      ],
+      "relevant_for_projects": ["sales-hunter-tool", "design-center"],
+      "why_relevant": "Good alternative if you want Auth.js instead of Clerk.",
+      "priority": "ALTERNATIVE",
+      "license": "MIT"
+    },
+    {
+      "id": "saasfly",
+      "name": "Saasfly",
+      "type": "saas_boilerplate",
+      "description": "Enterprise-grade SaaS template with multi-tenancy, multiple payment providers, MDX blog.",
+      "url": "https://show.saasfly.io/",
+      "github": "https://github.com/saasfly/saasfly",
+      "tech_stack": ["Next.js 14", "Tailwind CSS", "Prisma", "NextAuth.js", "Stripe", "LemonSqueezy"],
+      "key_features": [
+        "One-click deployment",
+        "Multi-tenancy",
+        "i18n support",
+        "Multiple payment providers (Stripe + LemonSqueezy)",
+        "MDX blog system",
+        "Rate limiting",
+        "Docker support"
+      ],
+      "relevant_for_projects": ["sales-hunter-tool"],
+      "why_relevant": "Enterprise features like multi-tenancy and rate limiting.",
+      "priority": "ALTERNATIVE",
+      "license": "MIT"
+    },
+    {
+      "id": "midday-v1",
+      "name": "Midday AI V1",
+      "type": "saas_boilerplate",
+      "description": "Production SaaS template using Turborepo monorepo structure with Supabase backend.",
+      "url": "https://v1.run/",
+      "github": "https://github.com/midday-ai/v1",
+      "tech_stack": ["Next.js", "Tailwind CSS", "Turborepo", "Supabase", "shadcn/ui"],
+      "key_features": [
+        "Monorepo architecture (Turborepo)",
+        "Supabase backend",
+        "Multi-provider auth",
+        "React Email templates",
+        "i18n support",
+        "Database migrations"
+      ],
+      "relevant_for_projects": ["signal-core-memory-knowledge"],
+      "why_relevant": "Monorepo structure matches signal-core which has multiple packages.",
+      "priority": "CONSIDER",
+      "license": "MIT"
+    }
+  ],
+
+  "dashboard_templates": [
+    {
+      "id": "shadcn-admin",
+      "name": "Shadcn Admin",
+      "type": "admin_dashboard",
+      "description": "Full admin panel with 10+ pre-built pages. Global search, RTL support, responsive design.",
+      "url": "https://shadcn-admin.netlify.app/",
+      "github": "https://github.com/satnaing/shadcn-admin",
+      "tech_stack": ["React", "Vite", "Tailwind CSS", "TypeScript"],
+      "key_features": [
+        "10+ pre-built pages (dashboard, users, settings, etc.)",
+        "Light/dark mode toggle",
+        "Global search command palette (⌘K)",
+        "RTL language support",
+        "WAI-ARIA accessible",
+        "Fully responsive"
+      ],
+      "relevant_for_projects": ["doc-ingestion-v2", "rag-engine-v2", "signal-core-memory-knowledge", "signal-os-memory", "ai-router"],
+      "why_relevant": "Ideal for admin interfaces for RAG systems, document management, and AI service dashboards.",
+      "priority": "HIGHLY_RECOMMENDED",
+      "license": "MIT"
+    },
+    {
+      "id": "next-shadcn-dashboard",
+      "name": "Next Shadcn Dashboard Starter",
+      "type": "admin_dashboard",
+      "description": "Dashboard with Clerk auth, advanced data tables, Kanban board, and charts.",
+      "url": "https://dub.sh/shadcn-dashboard",
+      "github": "https://github.com/Kiranism/next-shadcn-dashboard-starter",
+      "tech_stack": ["Next.js 15", "React", "Tailwind CSS", "TypeScript", "Clerk", "Sentry", "Zustand"],
+      "key_features": [
+        "Clerk authentication built-in",
+        "Sentry error tracking",
+        "Advanced data tables",
+        "Kanban board",
+        "Charts and graphs",
+        "Form validation with react-hook-form"
+      ],
+      "relevant_for_projects": ["doc-ingestion-v2", "signal-core-memory-knowledge", "langgraph-external-system-nodes"],
+      "why_relevant": "Kanban board useful for document processing queues. Charts for analytics dashboards.",
+      "priority": "RECOMMENDED",
+      "license": "MIT"
+    },
+    {
+      "id": "shadcn-table",
+      "name": "Shadcn Table (Tablecn)",
+      "type": "data_table_component",
+      "description": "Advanced data table with server-side pagination, faceted filters (Notion/Linear style).",
+      "url": "https://tablecn.com/",
+      "github": "https://github.com/sadmann7/shadcn-table",
+      "tech_stack": ["Next.js", "React", "Tailwind CSS", "TanStack Table", "Drizzle ORM"],
+      "key_features": [
+        "Server-side pagination",
+        "Advanced filtering (Notion/Linear-style faceted filters)",
+        "Column sorting",
+        "Export functionality",
+        "PostgreSQL integration"
+      ],
+      "relevant_for_projects": ["doc-ingestion-v2", "rag-engine-v2", "signal-core-memory-knowledge", "insightpulse"],
+      "why_relevant": "Essential for document lists, search results, user management tables in all admin dashboards.",
+      "priority": "MUST_USE",
+      "license": "MIT"
+    }
+  ],
+
+  "landing_page_templates": [
+    {
+      "id": "launch-ui",
+      "name": "Launch UI",
+      "type": "landing_page",
+      "description": "Conversion-optimized landing page template for SaaS/AI products. Production-ready with SEO.",
+      "url": "https://launch-ui.com/",
+      "github": "https://github.com/launch-ui/launch-ui",
+      "tech_stack": ["Next.js 15", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Lucide icons"],
+      "key_features": [
+        "Conversion-optimized sections",
+        "Navbar, Hero, FAQ, Stats, CTA, Footer",
+        "Dark mode support",
+        "Accessibility features",
+        "SEO optimization"
+      ],
+      "relevant_for_projects": ["sales-hunter-tool", "design-center", "signal42-website"],
+      "why_relevant": "Quick landing page for new product launches and client demos.",
+      "priority": "RECOMMENDED",
+      "license": "MIT"
+    },
+    {
+      "id": "shadcn-landing-page",
+      "name": "Shadcn Landing Page (leoMirandaa)",
+      "type": "landing_page",
+      "description": "16 pre-designed sections for marketing sites. Hero, sponsors, features, pricing, team, FAQ.",
+      "url": "https://shadcn-landing-page.vercel.app/",
+      "github": "https://github.com/leoMirandaa/shadcn-landing-page",
+      "github_stars": "1.8k",
+      "tech_stack": ["React", "Vite", "TypeScript", "Tailwind CSS", "shadcn/ui"],
+      "key_features": [
+        "16 pre-designed sections",
+        "Navbar, Hero, Sponsors, About, Stats",
+        "Features, Services, Testimonials, Team",
+        "Newsletter, FAQ, Pricing, CTA, Footer",
+        "Dark mode support",
+        "Fully responsive"
+      ],
+      "relevant_for_projects": ["signal42-website", "sales-hunter-tool", "design-center"],
+      "why_relevant": "Most comprehensive free landing page template. Good for marketing sites.",
+      "priority": "RECOMMENDED",
+      "license": "MIT"
+    }
+  ],
+
+  "specialized_templates": [
+    {
+      "id": "inbox-zero",
+      "name": "Inbox Zero",
+      "type": "email_productivity",
+      "description": "AI-powered email management app. Auto-categorization, smart replies, bulk unsubscribe.",
+      "url": "https://getinboxzero.com/",
+      "github": "https://github.com/elie222/inbox-zero",
+      "tech_stack": ["Next.js", "Tailwind CSS", "Prisma", "shadcn/ui"],
+      "key_features": [
+        "AI-powered email categorization",
+        "Smart reply suggestions",
+        "Bulk unsubscribe",
+        "Gmail integration",
+        "Email analytics dashboard"
+      ],
+      "relevant_for_projects": ["multi-email-ai-assistant"],
+      "why_relevant": "PERFECT reference for multi-email-ai-assistant project. Open source email AI.",
+      "priority": "MUST_STUDY",
+      "license": "Open Source"
+    },
+    {
+      "id": "stack-auth",
+      "name": "Stack Auth",
+      "type": "authentication",
+      "description": "Open source Auth0/Clerk alternative. OAuth, magic links, passkeys, multi-tenancy.",
+      "url": "https://stack-auth.com/",
+      "github": "https://github.com/stack-auth/stack",
+      "tech_stack": ["Next.js", "React", "shadcn/ui", "TypeScript"],
+      "key_features": [
+        "OAuth integration (Google, GitHub, Microsoft)",
+        "Magic link authentication",
+        "Passwordless with passkeys",
+        "Multi-tenancy support",
+        "RBAC permissions",
+        "Self-hostable",
+        "TypeScript SDK"
+      ],
+      "relevant_for_projects": ["s42-login", "signal-core-memory-knowledge"],
+      "why_relevant": "Alternative to Clerk for s42-login. Self-hostable = more control.",
+      "priority": "CONSIDER",
+      "license": "Open Source"
+    },
+    {
+      "id": "invoify",
+      "name": "Invoify",
+      "type": "business_tool",
+      "description": "Invoice generator with real-time preview, PDF export, multi-currency support.",
+      "url": "https://invoify.vercel.app/",
+      "github": "https://github.com/aliabb01/invoify",
+      "tech_stack": ["Next.js", "React", "Tailwind CSS", "TypeScript"],
+      "key_features": [
+        "Invoice generator",
+        "Real-time preview",
+        "Multiple templates",
+        "PDF export",
+        "Multi-currency support",
+        "Custom branding"
+      ],
+      "relevant_for_projects": [],
+      "why_relevant": "Reference for document generation UIs. PDF export patterns useful for deck creator.",
+      "priority": "REFERENCE",
+      "license": "MIT"
+    },
+    {
+      "id": "note-gen",
+      "name": "Note Gen",
+      "type": "ai_notes",
+      "description": "AI-powered note generation with RAG, semantic search, and vector embeddings.",
+      "url": "https://notegen.top/",
+      "github": "https://github.com/codexu/note-gen",
+      "tech_stack": ["Next.js 14", "React", "TypeScript", "shadcn/ui", "OpenAI"],
+      "key_features": [
+        "AI-powered note generation",
+        "Markdown support",
+        "Semantic search (RAG)",
+        "Vector embeddings",
+        "Auto-completion",
+        "Knowledge management"
+      ],
+      "relevant_for_projects": ["rag-engine-v2", "signal-core-memory-knowledge"],
+      "why_relevant": "Reference for RAG-powered UI. Shows how to build search+generate interfaces.",
+      "priority": "STUDY_FOR_RAG_UI",
+      "license": "MIT"
+    },
+    {
+      "id": "autoform",
+      "name": "AutoForm",
+      "type": "form_generator",
+      "description": "Auto-generates forms from Zod schemas. Perfect for admin panels and settings pages.",
+      "url": "https://autoform.vantezzen.io/",
+      "github": "https://github.com/vantezzen/autoform",
+      "tech_stack": ["React", "Zod", "shadcn/ui"],
+      "key_features": [
+        "Schema-driven form generation",
+        "Auto-generated from Zod schemas",
+        "Built-in validation",
+        "Complex field types",
+        "Supports shadcn/ui, Material UI, Mantine"
+      ],
+      "relevant_for_projects": ["doc-ingestion-v2", "persona-panel", "design-center"],
+      "why_relevant": "Useful for rapidly building settings forms and configuration UIs.",
+      "priority": "RECOMMENDED",
+      "license": "MIT"
+    },
+    {
+      "id": "kirimase",
+      "name": "Kirimase",
+      "type": "cli_scaffolding",
+      "description": "Rails-like scaffolding for Next.js. Auto-generates CRUD, auth, database schemas.",
+      "url": "https://kirimase.dev/",
+      "github": "https://github.com/nicoalbanese/kirimase",
+      "tech_stack": ["Next.js", "Drizzle ORM", "Prisma", "tRPC", "Auth.js", "Clerk"],
+      "key_features": [
+        "Rails-like scaffolding for Next.js",
+        "CRUD generation",
+        "Database schema generation",
+        "Auth provider integration",
+        "Stripe/Resend setup"
+      ],
+      "relevant_for_projects": ["ALL"],
+      "why_relevant": "Speed up Next.js development. Auto-generate boilerplate.",
+      "priority": "TOOL",
+      "license": "MIT"
+    }
+  ],
+
+  "resource_directories": [
+    {
+      "id": "awesome-shadcn-ui",
+      "name": "Awesome Shadcn UI",
+      "type": "curated_list",
+      "description": "Community-curated directory of shadcn/ui resources, components, templates, and tools.",
+      "url": "https://awesome-shadcn-ui.vercel.app/",
+      "github": "https://github.com/birobirobiro/awesome-shadcn-ui",
+      "why_relevant": "Go here to find more components and templates as needed.",
+      "priority": "BOOKMARK"
+    },
+    {
+      "id": "shadcn-template-directory",
+      "name": "shadcn.io Template Directory",
+      "type": "template_directory",
+      "description": "221+ free community templates. Searchable by category, tech stack, use case.",
+      "url": "https://www.shadcn.io/template",
+      "why_relevant": "Best single resource for finding templates. Search when you need something specific.",
+      "priority": "BOOKMARK"
+    },
+    {
+      "id": "21st-dev",
+      "name": "21st.dev",
+      "type": "component_marketplace",
+      "description": "Component marketplace with npx shadcn installation. Live demos, community curated.",
+      "url": "https://21st.dev/",
+      "github": "https://github.com/serafimcloud/21st",
+      "why_relevant": "Find and install individual components quickly.",
+      "priority": "BOOKMARK"
+    }
+  ],
+
+  "project_recommendations": {
+    "sales-hunter-tool": {
+      "project_name": "Sales Hunter Tool / Sales Coach",
+      "description": "AI-powered sales enablement platform with Deck Creator and Sales Coach chat interface",
+      "frontend_type": "SaaS App + AI Chat",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui", "assistant-ui"],
+        "templates": ["nextjs-saas-starter", "launch-ui"],
+        "components": ["tremor", "shadcn-table", "magic-ui"],
+        "tools": ["autoform", "kirimase"]
+      },
+      "reasoning": "Sales Coach needs chat UI (assistant-ui). Deck Creator needs PDF generation patterns. Marketing landing page for client demos needs launch-ui/magic-ui."
+    },
+    "design-center": {
+      "project_name": "Design Center",
+      "description": "AI Design Coach with 1,247 curated design resources",
+      "frontend_type": "SaaS App + AI Chat + Resource Library",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui", "assistant-ui"],
+        "templates": ["nextjs-saas-starter"],
+        "components": ["shadcn-table", "magic-ui", "autoform"],
+        "reference": ["note-gen"]
+      },
+      "reasoning": "Design Coach chat needs assistant-ui. Resource library needs good data tables. Note Gen shows RAG-powered search patterns."
+    },
+    "signal-core-memory-knowledge": {
+      "project_name": "Signal Core Memory Knowledge",
+      "description": "Unified enterprise AI platform (Memory + Doc-Ingestion + RAG)",
+      "frontend_type": "Enterprise Dashboard",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui"],
+        "templates": ["shadcn-admin", "midday-v1"],
+        "components": ["tremor", "shadcn-table"],
+        "auth": ["stack-auth"]
+      },
+      "reasoning": "Monorepo structure matches Midday V1. Needs comprehensive admin dashboard (shadcn-admin). Heavy analytics needs Tremor charts."
+    },
+    "doc-ingestion-v2": {
+      "project_name": "Doc Ingestion V2",
+      "description": "Document ingestion system with processing pipeline",
+      "frontend_type": "Document Management Dashboard",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui"],
+        "templates": ["next-shadcn-dashboard"],
+        "components": ["shadcn-table", "tremor", "autoform"]
+      },
+      "reasoning": "Kanban board for processing queues. Data tables for document lists. Charts for processing metrics."
+    },
+    "rag-engine-v2": {
+      "project_name": "RAG Engine V2",
+      "description": "Production RAG engine with query interface",
+      "frontend_type": "Query Interface + Analytics Dashboard",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui", "assistant-ui"],
+        "templates": ["shadcn-admin"],
+        "components": ["tremor", "shadcn-table"],
+        "reference": ["note-gen"]
+      },
+      "reasoning": "Query interface needs chat-like UI (assistant-ui). Analytics needs Tremor. Note Gen shows RAG UI patterns."
+    },
+    "ai-router": {
+      "project_name": "AI Router",
+      "description": "Testing studio for multi-model AI routing",
+      "frontend_type": "Testing/Debugging Dashboard",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui", "assistant-ui"],
+        "templates": ["shadcn-admin"],
+        "components": ["tremor"]
+      },
+      "reasoning": "Multi-turn conversation testing needs chat UI. Cost tracking needs Tremor metrics/charts."
+    },
+    "signal42-website": {
+      "project_name": "Signal42 Website",
+      "description": "Marketing website for Signal42 consultancy",
+      "frontend_type": "Marketing Website",
+      "current_stack": ["React", "Vite", "Tailwind CSS", "shadcn/ui"],
+      "recommended_additions": {
+        "animations": ["magic-ui", "motion-primitives", "cult-ui"],
+        "sections": ["shadcn-landing-page"]
+      },
+      "reasoning": "Already using shadcn. Add Magic UI for animations to make it more impressive."
+    },
+    "klem-interview-bot": {
+      "project_name": "Klem Interview Bot",
+      "description": "AI interview chatbot with voice interface",
+      "frontend_type": "Voice Chat Interface + Admin Dashboard",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui", "assistant-ui"],
+        "templates": ["shadcn-admin"],
+        "components": ["shadcn-table"]
+      },
+      "reasoning": "Voice interview interface needs chat UI. Admin dashboard for viewing interviews."
+    },
+    "persona-panel": {
+      "project_name": "Persona Panel",
+      "description": "Multi-persona evaluation system",
+      "frontend_type": "Evaluation Dashboard",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui"],
+        "templates": ["shadcn-admin"],
+        "components": ["autoform", "shadcn-table"]
+      },
+      "reasoning": "Content submission needs good forms. Results display needs data tables."
+    },
+    "insightpulse": {
+      "project_name": "InsightPulse",
+      "description": "Competitive intelligence platform",
+      "frontend_type": "Executive Dashboard",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui"],
+        "templates": ["shadcn-admin"],
+        "components": ["tremor", "shadcn-table", "magic-ui"]
+      },
+      "reasoning": "Executive briefings need polished dashboards. Competitor tracking needs good data tables and charts."
+    },
+    "multi-email-ai-assistant": {
+      "project_name": "Multi-Email AI Assistant",
+      "description": "AI co-pilot for email/calendar management",
+      "frontend_type": "Email Client Dashboard",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui", "assistant-ui"],
+        "reference": ["inbox-zero"]
+      },
+      "reasoning": "Study Inbox Zero - it's exactly what you're building. Use as starting point."
+    },
+    "s42-login": {
+      "project_name": "S42 Login",
+      "description": "Standalone authentication service",
+      "frontend_type": "Auth Portal",
+      "recommended_stack": {
+        "foundation": ["shadcn-ui"],
+        "reference": ["stack-auth"]
+      },
+      "reasoning": "Stack Auth is open source alternative worth studying. May not need full template."
+    }
+  },
+
+  "quick_reference": {
+    "for_ai_chat_interfaces": ["assistant-ui", "note-gen"],
+    "for_dashboards": ["shadcn-admin", "next-shadcn-dashboard", "tremor"],
+    "for_marketing_sites": ["launch-ui", "shadcn-landing-page", "magic-ui", "cult-ui"],
+    "for_saas_apps": ["nextjs-saas-starter", "saas-boilerplate", "next-saas-stripe-starter"],
+    "for_data_tables": ["shadcn-table"],
+    "for_forms": ["autoform"],
+    "for_animations": ["magic-ui", "motion-primitives", "cult-ui"],
+    "for_auth": ["stack-auth"],
+    "for_email_apps": ["inbox-zero"]
+  }
+}

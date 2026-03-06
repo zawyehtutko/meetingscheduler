@@ -372,7 +372,16 @@ Guidelines:
 Output:`
     );
 
-    const model = getLLM({ temperature: 0.3 });
+    const model = getLLM(
+      { temperature: 0.3 },
+      {
+        runName: 'parse_scheduling_request',
+        userId,
+        platform: 'agent',
+        intent: 'parse_scheduling_request',
+        tags: ['agent', 'nlp', 'intent-parser'],
+      }
+    );
 
     const chain = prompt.pipe(model).pipe(parser);
 
@@ -447,7 +456,18 @@ export async function generateClarificationQuestion(
   }
 
   try {
-    const model = getLLM({ temperature: 0.7 });
+    const model = getLLM(
+      { temperature: 0.7 },
+      {
+        runName: 'generate_clarification_question',
+        platform: 'agent',
+        intent: 'clarification',
+        tags: ['agent', 'nlp', 'clarification'],
+        metadata: {
+          missingFields,
+        },
+      }
+    );
 
     const prompt = `You are a friendly AI scheduling assistant. The user is trying to schedule a meeting but is missing some information.
 

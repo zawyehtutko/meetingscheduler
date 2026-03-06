@@ -223,9 +223,11 @@ async function updateRequestImportanceFromChat(
     take: 10,
   });
 
-  const matches = candidateRequests.filter((req) =>
-    requestMatchesClues(req, details)
-  );
+  const matches = candidateRequests.filter((req: {
+    Title: string | null;
+    Participants: Array<{ Email: string | null }>;
+    ProposedSlots: Array<{ IsSelected: boolean; StartTimeUtc: Date }>;
+  }) => requestMatchesClues(req, details));
 
   if (matches.length === 0) {
     return {
@@ -2245,7 +2247,17 @@ async function handleGeneralChat(
   userId: string
 ): Promise<AgentResponse> {
   try {
-    const model = getLLM({ temperature: 0.8 });
+    const model = getLLM(
+      { temperature: 0.8 },
+      {
+        runName: 'general_chat_response',
+        requestId,
+        userId,
+        platform: 'agent',
+        intent: 'general_chat',
+        tags: ['agent', 'chat', 'general'],
+      }
+    );
 
     const prompt = `You are a helpful, intelligent AI assistant — similar to ChatGPT — embedded in a meeting scheduling app. You can have normal, human-like conversations on ANY topic while also being great at scheduling.
 

@@ -53,7 +53,20 @@ export async function composeSchedulingEmail(
       return `${idx + 1}. ${dateStr} at ${startTime} - ${endTime} ${timezone}`;
     }).join('\n');
 
-    const model = getLLM({ temperature: 0.7 });
+    const model = getLLM(
+      { temperature: 0.7 },
+      {
+        runName: 'compose_scheduling_email',
+        platform: 'email',
+        intent: 'schedule',
+        tags: ['agent', 'email', 'compose'],
+        metadata: {
+          recipientEmail: request.recipientEmail,
+          meetingTitle,
+          slotsCount: proposedSlots.length,
+        },
+      }
+    );
 
     const prompt = `You are composing a professional meeting scheduling email.
 
@@ -146,7 +159,19 @@ export async function composeConfirmationEmail(
       timeZone: timezone,
     });
 
-    const model = getLLM({ temperature: 0.7 });
+    const model = getLLM(
+      { temperature: 0.7 },
+      {
+        runName: 'compose_confirmation_email',
+        platform: 'email',
+        intent: 'confirm',
+        tags: ['agent', 'email', 'confirmation'],
+        metadata: {
+          recipientEmail,
+          meetingTitle,
+        },
+      }
+    );
 
     const meetingLinkText = meetingLink ? `\nMeeting link: ${meetingLink}` : '';
 
@@ -214,7 +239,15 @@ export async function parseEmailResponse(
   sentiment: 'positive' | 'neutral' | 'negative';
 }> {
   try {
-    const model = getLLM({ temperature: 0.3 });
+    const model = getLLM(
+      { temperature: 0.3 },
+      {
+        runName: 'parse_email_response',
+        platform: 'email',
+        intent: 'parse_reply',
+        tags: ['agent', 'email', 'reply-parser'],
+      }
+    );
 
     const slotsDesc = proposedSlots
       .map(

@@ -150,3 +150,18 @@ model ChatMessages {
 
   @@index([UserId, CreatedAtUtc])
 }
+
+model AgentSessions {
+  SessionId      String   @id @default(dbgenerated("newid()")) @db.UniqueIdentifier
+  UserId         String   @db.UniqueIdentifier
+  Platform       String   @db.NVarChar(20)
+  ThreadKey      String?  @db.NVarChar(200)
+  Status         String   @db.NVarChar(40)
+  GraphStateJson String   @db.NVarChar(Max)
+  ExpiresAtUtc   DateTime?
+  CreatedAtUtc   DateTime @default(dbgenerated("sysutcdatetime()"))
+  UpdatedAtUtc   DateTime @default(dbgenerated("sysutcdatetime()"))
+
+  @@index([UserId, Platform, UpdatedAtUtc(sort: Desc)])
+  @@index([ExpiresAtUtc])
+}

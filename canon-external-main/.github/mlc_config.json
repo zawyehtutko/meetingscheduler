@@ -1,0 +1,38 @@
+{
+  "ignorePatterns": [
+    {
+      "pattern": "^https://github.com/ObjectiveFunction/"
+    },
+    {
+      "pattern": "^https://github.com/timhussain/"
+    },
+    {
+      "pattern": "^https://fly.io"
+    },
+    {
+      "pattern": "^http://localhost"
+    },
+    {
+      "pattern": "^https://ai.google.dev"
+    },
+    {
+      "pattern": "^https://community.openai.com"
+    },
+    {
+      "pattern": "^https://docs.claude.com"
+    },
+    {
+      "pattern": "^https://openrouter.ai"
+    },
+    {
+      "pattern": "rag-engine-v2/"
+    },
+    {
+      "pattern": "doc-ingestion-v2/"
+    },
+    {
+      "pattern": "one-shot-build-guide"
+    }
+  ],
+  "aliveStatusCodes": [200, 206, 301, 302, 403]
+}

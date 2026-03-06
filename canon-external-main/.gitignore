@@ -1,0 +1,31 @@
+# Environment files with secrets - NEVER commit
+.env.master
+.env
+*.env
+!*.env.example
+!*.env.template
+!env.example
+!env.template
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+

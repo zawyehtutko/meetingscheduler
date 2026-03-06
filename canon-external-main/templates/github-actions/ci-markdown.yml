@@ -1,0 +1,37 @@
+# Markdown CI Pipeline Template
+#
+# Copy this file to your project: .github/workflows/ci.yml
+#
+# Use for documentation-only repositories or alongside other CI workflows.
+#
+# Prerequisites:
+# - Create .github/mlc_config.json for link checker configuration:
+#
+# {
+#   "ignorePatterns": [
+#     { "pattern": "^https://localhost" },
+#     { "pattern": "^http://localhost" },
+#     { "pattern": "^https://127.0.0.1" }
+#   ],
+#   "aliveStatusCodes": [200, 206, 429]
+# }
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check markdown links
+        uses: gaurav-nelson/github-action-markdown-link-check@v1
+        with:
+          use-quiet-mode: 'yes'
+          config-file: '.github/mlc_config.json'
+

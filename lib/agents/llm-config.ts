@@ -11,11 +11,52 @@ export interface LLMOptions {
   modelName?: string;
 }
 
+export interface LLMTraceContext {
+  runName?: string;
+  requestId?: string;
+  userId?: string;
+  platform?: string;
+  intent?: string;
+  tags?: string[];
+  metadata?: Record<string, unknown>;
+}
+
+function applyTraceConfig<T extends ChatOpenAI | AzureChatOpenAI>(
+  model: T,
+  traceContext?: LLMTraceContext
+): T {
+  if (!traceContext) return model;
+
+  const tags = new Set<string>(traceContext.tags || []);
+  if (traceContext.platform) tags.add(`platform:${traceContext.platform}`);
+  if (traceContext.intent) tags.add(`intent:${traceContext.intent}`);
+
+  const metadata: Record<string, unknown> = {
+    ...(traceContext.metadata || {}),
+  };
+
+  if (traceContext.requestId) metadata.requestId = traceContext.requestId;
+  if (traceContext.userId) metadata.userId = traceContext.userId;
+  if (traceContext.platform) metadata.platform = traceContext.platform;
+  if (traceContext.intent) metadata.intent = traceContext.intent;
+
+  const config: Record<string, unknown> = {};
+  if (traceContext.runName) config.runName = traceContext.runName;
+  if (tags.size > 0) config.tags = Array.from(tags);
+  if (Object.keys(metadata).length > 0) config.metadata = metadata;
+
+  if (Object.keys(config).length === 0) return model;
+  return model.withConfig(config) as T;
+}
+
 /**
  * Get configured LLM instance based on environment variables
  * Supports both Azure OpenAI and standard OpenAI
  */
-export function getLLM(options: LLMOptions = {}): ChatOpenAI | AzureChatOpenAI {
+export function getLLM(
+  options: LLMOptions = {},
+  traceContext?: LLMTraceContext
+): ChatOpenAI | AzureChatOpenAI {
   const apiType = process.env.OPENAI_API_TYPE?.toLowerCase();
 
   if (apiType === 'azure') {
@@ -29,13 +70,14 @@ export function getLLM(options: LLMOptions = {}): ChatOpenAI | AzureChatOpenAI {
       throw new Error('Azure OpenAI configuration missing: AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY are required');
     }
 
-    return new AzureChatOpenAI({
+    const model = new AzureChatOpenAI({
       azureOpenAIApiKey: apiKey,
       azureOpenAIApiInstanceName: extractInstanceName(endpoint),
       azureOpenAIApiDeploymentName: deployment,
       azureOpenAIApiVersion: apiVersion,
       temperature: options.temperature ?? 0.3,
     });
+    return applyTraceConfig(model, traceContext);
   } else {
     // Use standard OpenAI
     const apiKey = process.env.OPENAI_API_KEY;
@@ -44,11 +86,12 @@ export function getLLM(options: LLMOptions = {}): ChatOpenAI | AzureChatOpenAI {
       throw new Error('OpenAI API key not configured. Set OPENAI_API_KEY in .env.local');
     }
 
-    return new ChatOpenAI({
+    const model = new ChatOpenAI({
       modelName: options.modelName || 'gpt-4o-mini',
       temperature: options.temperature ?? 0.3,
       openAIApiKey: apiKey,
     });
+    return applyTraceConfig(model, traceContext);
   }
 }
 

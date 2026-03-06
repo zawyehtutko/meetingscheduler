@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import prismaClientPackage from '@prisma/client';
 
 /**
  * Singleton Prisma Client instance for Next.js
@@ -6,12 +6,32 @@ import { PrismaClient } from '@prisma/client';
  * Detects DATABASE_URL changes and recreates the client if needed
  */
 
+type PrismaClientInstance = {
+  $disconnect: () => Promise<void>;
+  [key: string]: any;
+};
+
+type PrismaClientCtor = new (options?: {
+  log?: Array<'error' | 'warn'>;
+}) => PrismaClientInstance;
+
+const MissingPrismaClient = class {
+  constructor() {
+    throw new Error('Prisma client is not generated. Run "npx prisma generate" to continue.');
+  }
+} as unknown as PrismaClientCtor;
+
+const PrismaClient = (
+  (prismaClientPackage as unknown as { PrismaClient?: PrismaClientCtor }).PrismaClient ||
+  MissingPrismaClient
+) as PrismaClientCtor;
+
 const globalForPrisma = global as unknown as {
-  prisma: PrismaClient;
+  prisma: PrismaClientInstance;
   prismaDbUrl?: string;
 };
 
-function createPrismaClient(): PrismaClient {
+function createPrismaClient(): PrismaClientInstance {
   return new PrismaClient({
     log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
   });

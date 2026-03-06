@@ -95,7 +95,11 @@ export async function getUserCalendarAccounts(userId: string): Promise<CalendarA
     where: { UserId: userId, IsActive: true },
   });
 
-  return accounts.map((a) => ({
+  return accounts.map((a: {
+    CalendarAccountId: string;
+    Provider: string;
+    AccountEmail: string;
+  }) => ({
     calendarAccountId: a.CalendarAccountId,
     provider: normaliseProvider(a.Provider),
     accountEmail: a.AccountEmail,

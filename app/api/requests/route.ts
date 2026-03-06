@@ -6,6 +6,59 @@ import { isSlackThreadContextMessage } from '@/lib/slack-thread-context';
 import { isValidUserId } from '@/lib/user-id';
 import { getPrismaErrorCode, isPrismaInitOrTlsError } from '@/lib/prisma-error';
 
+interface RequestParticipantRecord {
+  ParticipantId: string;
+  Email: string | null;
+  Name: string | null;
+  Role: string;
+  AttendanceStatus: string;
+}
+
+interface RequestSlotRecord {
+  SlotId: string;
+  StartTimeUtc: Date;
+  EndTimeUtc: Date;
+  IsSelected: boolean;
+  Important: boolean;
+  RankScore: number;
+}
+
+interface RequestEmailThreadRecord {
+  ThreadId: string;
+  ExternalEmail: string;
+  Status: string;
+  CreatedAtUtc: Date;
+}
+
+interface RequestConversationMessageRecord {
+  MessageId: string;
+  SenderRole: string;
+  MessageText: string;
+  CreatedAtUtc: Date;
+}
+
+interface RequestEventRecord {
+  Provider: string;
+}
+
+interface SchedulingRequestRecord {
+  RequestId: string;
+  Title: string | null;
+  OriginalText: string | null;
+  Status: string;
+  RequestType: string;
+  DurationMinutes: number;
+  TimeWindowStartUtc: Date | null;
+  TimeWindowEndUtc: Date | null;
+  CreatedAtUtc: Date;
+  UpdatedAtUtc: Date;
+  Participants: RequestParticipantRecord[];
+  ProposedSlots: RequestSlotRecord[];
+  EmailThreads: RequestEmailThreadRecord[];
+  ConversationMessages: RequestConversationMessageRecord[];
+  Events: RequestEventRecord[];
+}
+
 /**
  * GET /api/requests
  * Fetch all scheduling requests for a user
@@ -54,9 +107,9 @@ export async function GET(request: NextRequest) {
       take: 50,
     });
 
-    const formatted = requests.map((req) => {
-      const selectedSlot = req.ProposedSlots.find((s) => s.IsSelected);
-      const isImportant = selectedSlot?.Important ?? req.ProposedSlots.some((s) => s.Important);
+    const formatted = (requests as SchedulingRequestRecord[]).map((req: SchedulingRequestRecord) => {
+      const selectedSlot = req.ProposedSlots.find((s: RequestSlotRecord) => s.IsSelected);
+      const isImportant = selectedSlot?.Important ?? req.ProposedSlots.some((s: RequestSlotRecord) => s.Important);
 
       return {
         id: req.RequestId,
@@ -70,14 +123,14 @@ export async function GET(request: NextRequest) {
         timeWindowEnd: req.TimeWindowEndUtc?.toISOString() || null,
         createdAt: req.CreatedAtUtc.toISOString(),
         updatedAt: req.UpdatedAtUtc.toISOString(),
-        participants: req.Participants.map((p) => ({
+        participants: req.Participants.map((p: RequestParticipantRecord) => ({
           id: p.ParticipantId,
           email: p.Email || '',
           name: p.Name || p.Email || '',
           role: p.Role,
           attendanceStatus: p.AttendanceStatus,
         })),
-        proposedSlots: req.ProposedSlots.map((s, idx) => ({
+        proposedSlots: req.ProposedSlots.map((s: RequestSlotRecord, idx: number) => ({
           index: idx,
           slotId: s.SlotId,
           startTime: s.StartTimeUtc.toISOString(),
@@ -92,15 +145,15 @@ export async function GET(request: NextRequest) {
               endTime: selectedSlot.EndTimeUtc.toISOString(),
             }
           : null,
-        emailThreads: req.EmailThreads.map((t) => ({
+        emailThreads: req.EmailThreads.map((t: RequestEmailThreadRecord) => ({
           threadId: t.ThreadId,
           externalEmail: t.ExternalEmail,
           status: t.Status,
           createdAt: t.CreatedAtUtc.toISOString(),
         })),
         conversationMessages: req.ConversationMessages
-          .filter((m) => !isSlackThreadContextMessage(m.MessageText || ''))
-          .map((m) => ({
+          .filter((m: RequestConversationMessageRecord) => !isSlackThreadContextMessage(m.MessageText || ''))
+          .map((m: RequestConversationMessageRecord) => ({
             id: m.MessageId,
             role: m.SenderRole === 'bot' ? 'assistant' : m.SenderRole,
             text: m.MessageText,

@@ -57,7 +57,9 @@ export async function POST(
       );
     }
 
-    const selectedImportant = schedulingRequest.ProposedSlots.some((slot) => slot.Important);
+    const selectedImportant = schedulingRequest.ProposedSlots.some(
+      (slot: { Important: boolean }) => slot.Important
+    );
     if (selectedImportant) {
       return NextResponse.json(
         { error: 'This meeting is marked as important and cannot be cancelled.' },

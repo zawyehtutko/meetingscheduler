@@ -50,7 +50,10 @@ export async function GET(
       });
     }
 
-    const slots = schedulingRequest.ProposedSlots.map((slot, idx) => ({
+    const slots = schedulingRequest.ProposedSlots.map((
+      slot: { SlotId: string; StartTimeUtc: Date; EndTimeUtc: Date },
+      idx: number
+    ) => ({
       index: idx,
       slotId: slot.SlotId,
       startTime: slot.StartTimeUtc.toISOString(),
@@ -76,7 +79,7 @@ export async function GET(
       title: schedulingRequest.Title || 'Meeting',
       organizer: schedulingRequest.Users.DisplayName || schedulingRequest.Users.Email,
       duration: schedulingRequest.DurationMinutes,
-      participants: schedulingRequest.Participants.map((p) => ({
+      participants: schedulingRequest.Participants.map((p: { Email: string | null; Name: string | null }) => ({
         email: p.Email,
         name: p.Name,
       })),
@@ -188,7 +191,9 @@ export async function POST(
             description: schedulingRequest.OriginalText || '',
             startTime: selectedSlot.StartTimeUtc,
             endTime: selectedSlot.EndTimeUtc,
-            attendees: schedulingRequest.Participants.map((p) => p.Email).filter(Boolean) as string[],
+            attendees: schedulingRequest.Participants
+              .map((p: { Email: string | null }) => p.Email)
+              .filter(Boolean) as string[],
           }
         );
 
@@ -243,7 +248,7 @@ export async function POST(
     // Send confirmation email to external party
     const organizerName = schedulingRequest.Users.DisplayName || schedulingRequest.Users.Email;
     const respondentName = email
-      ? schedulingRequest.Participants.find((p) => p.Email === email)?.Name || email
+      ? schedulingRequest.Participants.find((p: { Email: string | null; Name: string | null }) => p.Email === email)?.Name || email
       : 'Participant';
 
     try {

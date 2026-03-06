@@ -171,7 +171,7 @@ export async function POST() {
         // 2) First available account (prefer microsoft if user chose Outlook originally)
         const storedProvider = getRequestProvider(schedulingRequest.RequestId);
         const calAccount = storedProvider
-          ? calendarAccounts.find((a) => a.Provider.toLowerCase() === storedProvider)
+          ? calendarAccounts.find((a: { Provider: string }) => a.Provider.toLowerCase() === storedProvider)
           : calendarAccounts[0];
 
         if (calAccount) {
@@ -189,7 +189,7 @@ export async function POST() {
               startTime: selectedSlot.StartTimeUtc,
               endTime: selectedSlot.EndTimeUtc,
               attendees: schedulingRequest.Participants
-                .map((p) => p.Email)
+                .map((p: { Email: string | null }) => p.Email)
                 .filter(Boolean) as string[],
             });
 
@@ -243,7 +243,7 @@ export async function POST() {
         // Send confirmation emails
         const organizerName = schedulingRequest.Users.DisplayName || schedulingRequest.Users.Email;
         const respondentName = schedulingRequest.Participants.find(
-          (p) => p.Email === reply.from
+          (p: { Email: string | null; Name: string | null }) => p.Email === reply.from
         )?.Name || reply.from;
 
         const dateStr = selectedSlot.StartTimeUtc.toLocaleDateString('en-US', {

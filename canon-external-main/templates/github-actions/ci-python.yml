@@ -1,0 +1,57 @@
+# Python CI Pipeline Template
+#
+# Copy this file to your project: .github/workflows/ci.yml
+#
+# Prerequisites:
+# - pyproject.toml with [project.optional-dependencies.dev] containing:
+#   - ruff
+#   - mypy
+#   - pytest
+#
+# Customize:
+# - Change working-directory if your backend is not in ./backend/
+# - Add environment variables as needed for tests
+# - Adjust Python version if needed
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend  # Change if your structure differs
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint with ruff
+        run: ruff check .
+
+      - name: Type check with mypy
+        run: mypy app
+
+      - name: Run tests
+        env:
+          # Add environment variables needed for tests
+          ENVIRONMENT: "testing"
+          # Example: Mock API keys for CI
+          # ANTHROPIC_API_KEY: "test-dummy-key-for-ci"
+        run: pytest
+

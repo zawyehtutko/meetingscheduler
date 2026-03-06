@@ -1,0 +1,326 @@
+{
+  "info": {
+    "_postman_id": "5f03618b-29e0-4cab-b184-bf929e574a95",
+    "name": "Meeting Scheduler - LangGraph Load Tests",
+    "description": "Ready-to-run smoke and load checks for local/ngrok endpoints. Set environment variable expectedRuntime=langgraph before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Smoke Checks",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "{{ngrokSkipBrowserWarning}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Checks app and DB health."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "var body = pm.response.json();",
+                  "pm.test(\"Service is healthy\", function () {",
+                  "  pm.expect(body.status).to.eql(\"healthy\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response time under maxResponseMs\", function () {",
+                  "  var maxMs = Number(pm.environment.get(\"maxResponseMs\") || 10000);",
+                  "  pm.expect(pm.response.responseTime).to.be.below(maxMs);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Accounts By User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "{{ngrokSkipBrowserWarning}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts?userId={{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "description": "Checks API auth/data path and DB reads."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "var body = pm.response.json();",
+                  "pm.test(\"accounts array exists\", function () {",
+                  "  pm.expect(Array.isArray(body.accounts)).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"Response time under maxResponseMs\", function () {",
+                  "  var maxMs = Number(pm.environment.get(\"maxResponseMs\") || 10000);",
+                  "  pm.expect(pm.response.responseTime).to.be.below(maxMs);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LangGraph Load Targets",
+      "item": [
+        {
+          "name": "Test Schedule - Hello",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "{{ngrokSkipBrowserWarning}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/test-schedule?userId={{userId}}&message={{messageHello}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "test-schedule"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "message",
+                  "value": "{{messageHello}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "var body = pm.response.json();",
+                  "pm.test(\"success is true\", function () {",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"runtime matches expectedRuntime\", function () {",
+                  "  pm.expect(body.runtime).to.eql(pm.environment.get(\"expectedRuntime\"));",
+                  "});",
+                  "",
+                  "pm.test(\"Response time under maxResponseMs\", function () {",
+                  "  var maxMs = Number(pm.environment.get(\"maxResponseMs\") || 10000);",
+                  "  pm.expect(pm.response.responseTime).to.be.below(maxMs);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Test Schedule - Schedule Intent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "{{ngrokSkipBrowserWarning}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/test-schedule?userId={{userId}}&message={{messageSchedule}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "test-schedule"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "message",
+                  "value": "{{messageSchedule}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "var body = pm.response.json();",
+                  "pm.test(\"success is true\", function () {",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"runtime matches expectedRuntime\", function () {",
+                  "  pm.expect(body.runtime).to.eql(pm.environment.get(\"expectedRuntime\"));",
+                  "});",
+                  "",
+                  "pm.test(\"Response time under maxResponseMs\", function () {",
+                  "  var maxMs = Number(pm.environment.get(\"maxResponseMs\") || 10000);",
+                  "  pm.expect(pm.response.responseTime).to.be.below(maxMs);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Test Schedule - Dynamic Message",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var iteration = pm.info.iteration || 0;",
+                  "var msg = \"hello load test \" + Date.now() + \"-\" + iteration;",
+                  "pm.environment.set(\"messageDynamic\", msg);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "var body = pm.response.json();",
+                  "pm.test(\"success is true\", function () {",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"runtime matches expectedRuntime\", function () {",
+                  "  pm.expect(body.runtime).to.eql(pm.environment.get(\"expectedRuntime\"));",
+                  "});",
+                  "",
+                  "pm.test(\"Response time under maxResponseMs\", function () {",
+                  "  var maxMs = Number(pm.environment.get(\"maxResponseMs\") || 10000);",
+                  "  pm.expect(pm.response.responseTime).to.be.below(maxMs);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "{{ngrokSkipBrowserWarning}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/test-schedule?userId={{userId}}&message={{messageDynamic}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "test-schedule"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "message",
+                  "value": "{{messageDynamic}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

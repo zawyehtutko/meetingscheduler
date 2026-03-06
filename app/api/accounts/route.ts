@@ -38,7 +38,12 @@ export async function GET(request: NextRequest) {
     });
 
     // Transform to match frontend interface
-    const transformedAccounts = accounts.map(acc => ({
+    const transformedAccounts = accounts.map((acc: {
+      CalendarAccountId: string;
+      Provider: string;
+      AccountEmail: string;
+      IsActive: boolean;
+    }) => ({
       id: acc.CalendarAccountId,
       provider: acc.Provider.toLowerCase(),
       email: acc.AccountEmail,
